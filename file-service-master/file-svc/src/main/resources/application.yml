@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: file-svc
+  datasource:
+    url: jdbc:mysql://localhost:3306/tms
+    username: root
+    password: abcd1234
+server:
+  port: 8084
+dubbo:
+  registry:
+    address: nacos://localhost:8848
+    username: nacos
+    password: admin1234
+  protocol:
+    port: 50054
+minio:
+  endpoint: http://localhost:9000
+  access-key: admin
+  secret-key: minioadmin123
+  bucket-name: tms

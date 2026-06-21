@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: yey-tms-file-svc
+  datasource:
+    url: ${TMS_JDBC_URL:jdbc:mysql://localhost:3306/tms}
+    username: ${TMS_JDBC_USERNAME:root}
+    password: ${TMS_JDBC_PASSWORD:root}
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:nacos1234}
+      config:
+        file-extension: yml
+  config:
+    import:
+      - optional:nacos:yey-tms-file-svc.yml
+      - optional:nacos:yey-tms-jdbc.yml
+      - optional:nacos:yey-tms-minio.yml
+server:
+  port: ${TMS_FILE_PORT:8084}
+minio:
+  endpoint: ${TMS_MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${TMS_MINIO_ACCESS_KEY:admin}
+  secret-key: ${TMS_MINIO_SECRET_KEY:minioadmin123}
+  bucket-name: ${TMS_MINIO_BUCKET:tms}

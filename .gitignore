@@ -1,0 +1,25 @@
+# Local agent / Claude / GitNexus runtime data
+.agents/
+.claude/
+.gitnexus/
+**/.agents/
+**/.claude/
+**/.gitnexus/
+
+# Maven build output
+**/target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
